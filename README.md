@@ -1,9 +1,9 @@
 # 🍎 turdusra1n — interactive helper
 
-Интерактивная обёртка над `turdusra1n` / `turdus_merula`: пошаговый restore → shcblock → pteblock → boot.
+Интерактивная обёртка над `turdus_merula`: пошаговый restore → shcblock → pteblock → boot
 
 > [!WARNING]
-> Low-level. Неверные действия = brick. Только если понимаете, что делаете.
+> Скрипт это невероятный говнокод, который был украшен нейросетью
 
 ---
 
@@ -11,30 +11,27 @@
 
 ```
 .
-├── turdusra1n.sh
+├── downgrade.sh                # ← скрипт обязан лежать в папке turdus merula
 ├── bin/
-│   ├── turdusra1n              # бинарник (chmod +x)
-│   ├── turdus_merula           # бинарник (chmod +x)
-│   └── *.ipsw                  # ← IPSW ТОЛЬКО ЗДЕСЬ
+│   ├── turdusra1n              
+│   ├── turdus_merula           
+│   └── *.ipsw                  # ← ВСЕ IPSW ОБЯЗАНЫ БЫТЬ ЗДЕСЬ
 ├── image4/
 │   ├── *.img4
-│   └── *-signed-SEP.img4       # ← нужен для шага pteblock
-└── block/                      # создаётся скриптом
+│   └── *-signed-SEP.img4       
+└── block/                      
 ```
 
-- **IPSW строго в `./bin/*.ipsw`** — иначе `select` не увидит файл.
-- **Бинарники тоже в `./bin/`**, иначе `sudo ./bin/turdusra1n` упадёт.
-- **`image4/` заполняете сами** из IPSW. Для `pteblock` нужен `*-signed-SEP.img4`.
-- **`block/` и `image4/bckp/`** — бэкапы, не удалять.
+- **IPSW строго в `./bin/*.ipsw`** — иначе `select` не увидит файл
+- **downgrade.sh строго рядом с папкой bin, скрипт это говнокод который в ином случае упадет!**
 
 ---
 
 ## 🚀 Запуск
 
 ```bash
-chmod +x turdusra1n.sh bin/turdusra1n bin/turdus_merula
-# DFU on
-sudo ./turdusra1n.sh
+chmod +x downgrade.sh
+./downgrade.sh
 ```
 
 ---
@@ -47,15 +44,6 @@ sudo ./turdusra1n.sh
 | **1** | post-restore | со второго shcblock → pteblock → boot |
 | **2** | pteblock | pteblock → boot |
 | **3** | boot only | `turdusra1n -TP block/pteblock.bin` |
-
-Первый запуск → **0**. Сбой на середине → начните с **1** или **2**.
-
----
-
-## 🎛️ Промпты
-
-- `Continue?` — `y` = дальше, `n` = выход.
-- `Try again?` — `y` = повторить упавшую команду (`turdusra1n -g`), `n` = пропустить.
 
 ---
 
